@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile information including level, XP, and daily stats.",
+      "type": "object",
+      "properties": {
+        "display_name": { "type": "string" },
+        "level": { "type": "number" },
+        "xp": { "type": "number" },
+        "xp_max": { "type": "number" },
+        "steps_today": { "type": "number" },
+        "steps_goal": { "type": "number" },
+        "calories_today": { "type": "number" },
+        "calories_goal": { "type": "number" },
+        "study_minutes_today": { "type": "number" },
+        "study_minutes_goal": { "type": "number" },
+        "avatar_url": { "type": "string" },
+        "motivation_quote": { "type": "string" }
+      },
+      "required": ["display_name"]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "Details of a specific workout plan or session.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["cardio", "strength", "flexibility", "hiit", "yoga", "custom"] },
+        "duration_minutes": { "type": "number" },
+        "calories_burned": { "type": "number" },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "sets": { "type": "number" },
+              "reps": { "type": "number" },
+              "duration_seconds": { "type": "number" }
+            }
+          }
+        },
+        "completed": { "type": "boolean" },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "type", "userId"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "An educational course structure with lessons.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["fitness", "nutrition", "wellness", "anatomy", "first_aid", "mental_health"] },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "content": { "type": "string" },
+              "completed": { "type": "boolean" }
+            }
+          }
+        },
+        "progress": { "type": "number" },
+        "total_lessons": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "category", "userId"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "A specific user goal for fitness or education.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "target_value": { "type": "number" },
+        "current_value": { "type": "number" },
+        "unit": { "type": "string" },
+        "day_of_week": { "type": "string", "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+        "completed": { "type": "boolean" },
+        "category": { "type": "string", "enum": ["fitness", "education", "nutrition", "wellness"] },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "userId"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "General or specific study/fitness notes.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["study", "fitness", "nutrition", "general"] },
+        "pinned": { "type": "boolean" },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Main user profile documents"
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": "Workout",
+      "description": "User specific workouts"
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": "Course",
+      "description": "User specific courses"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": "Goal",
+      "description": "User goals"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": "Note",
+      "description": "User notes"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Vital FitEdu",
+  "description": "A comprehensive fitness and education tracking application powered by Gemini AI. Track workouts, study progress, and achieve your goals with AI-driven personalized recommendations.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
